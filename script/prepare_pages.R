@@ -1,5 +1,6 @@
 library(tidyverse)
 library(fs)
+library(yaml)
 library(gt)
 source("script/utils.R")
 source("script/parse_mei.R")
