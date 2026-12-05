@@ -358,7 +358,7 @@
         </pubStmt>
         <physDesc>
           <titlePage label="[fol. 1r of bc part]">
-            <p>Neuer | und &#x17F;ehr curios- | Mu&#x17F;icalischer | INSTRUMENTAL- | Calender, | Parthien-wei&#xDF; mit 2. Violinen | und Ba&#x17F;&#x17F;o&#xA0;&#xF2; Cembalo in die zw&#xF6;lff | Jahrs-Monath eingetheilet/ | und | Nach eines jedwedern Art und Eigen&#x17F;chafft mit Bizarrien | und &#x17F;eltzamen Erfindungen herausgegeben, | Durch | GREGORIUM JOSEPHUM WERNER, | Seiner Hoch-F&#xFC;r&#x17F;tl. Durchleucht Pauli Antonii | Caroli E&#x17F;torha&#x17F;i de Galantha &amp;c. &amp;c. dermahligen | Capell-Mei&#x17F;tern in dem Hoch-F&#xFC;r&#x17F;tl. Schlo&#xDF; zu | Ei&#xDF;enstadt. | BASSO&#xA0;&#xF2; CEMBALO. | AUGSPURG/ | gedruckt und verlegt von Johann Jacob Lotters &#x17F;eel. Erben.</p>
+            <p>Neuer | und &#x17F;ehr curios- | Mu&#x17F;icalischer | INSTRUMENTAL- | Calender, | Parthien-wei&#xDF; mit 2. Violinen | und Ba&#x17F;&#x17F;o&#xA0;&#xF2; Cembalo in die zw&#xF6;lff | Jahrs-Monath eingetheilet/ | und | Nach eines jedwedern Art und Eigen&#x17F;chafft mit Bizarrien | und &#x17F;eltzamen Erfindungen herausgegeben, | Durch | GREGORIUM JOSEPHUM WERNER, | Seiner Hoch-F&#xFC;r&#x17F;tl. Durchleucht Pauli Antonii | Caroli E&#x17F;torha&#x17F;i de Galantha &amp;c. &amp;c. dermahligen | Capell-Mei&#x17F;tern in dem Hoch-F&#xFC;r&#x17F;tl. Schlo&#xDF; zu | Ei&#xDF;enstadt. | BASSO &#xF2; CEMBALO. | AUGSPURG/ | gedruckt und verlegt von Johann Jacob Lotters &#x17F;eel. Erben.</p>
           </titlePage>
           <titlePage label="[fol. 1r of vl 1 part]">
             <p>[same as title page of bc part, except for (1) lines 7f:] und Ba&#x17F;&#x17F;o in die zw&#xF6;lff | Jahrs-Mo- | nath eingetheilet/ [and (2) 3rd line from bottom:] VIOLINO I.</p>
@@ -397,19 +397,6 @@
           </termList>
         </classification>
         <itemList>
-          <item>
-            <identifier/>
-            <physDesc/>
-            <physLoc>
-              <repository>
-                <corpName role=""/>
-                <geogName role=""/>
-                <identifier auth="RISM" auth.uri="http://www.rism.info">A-El</identifier>
-              </repository>
-              <identifier>56086</identifier>
-            </physLoc>
-            <componentList/>
-          </item>
           <item>
             <identifier/>
             <physDesc/>
@@ -543,6 +530,75 @@
               </repository>
               <identifier>(no shelfmark)</identifier>
             </physLoc>
+            <componentList/>
+          </item>
+        </itemList>
+        <componentList/>
+        <relationList>
+          <relation rel="isEmbodimentOf"/>
+        </relationList>
+      </manifestation>
+      <manifestation>
+        <identifier/>
+        <titleStmt>
+          <title>Manuscript copy</title>
+        </titleStmt>
+        <pubStmt>
+          <publisher/>
+          <pubPlace/>
+          <date isodate="1850">1st half 19th century</date>
+        </pubStmt>
+        <classification>
+          <termList>
+            <term>Notated music</term>
+            <term>Manuscript</term>
+            <term>Copy</term>
+            <term>Parts</term>
+            <term>Fair copy</term>
+            <term>Complete</term>
+          </termList>
+        </classification>
+        <itemList>
+          <item>
+            <identifier/>
+            <physDesc>
+              <dimensions>
+                <locusGrp>
+                  <locus/>
+                </locusGrp>
+                <height quantity="32" unit="cm">32 (height in cm)</height>
+                <width quantity="25" unit="cm">25 (width in cm)</width>
+                <term/>
+                <extent> lines</extent>
+              </dimensions>
+              <titlePage label="[vl 1 part, fol. 1r]">
+                <p>Neuer | und sehr curios- | Mu&#x17F;icalischer | Instrumental- | Calender, | Parthien-wei&#xDF; mit 2 Violinen | und Basso in die zw&#xF6;lff Jahrs-Monat | eingetheilet | und | Nach eines jedwedern Art und Eigenschafft mit Bizarien | und seltzamen Erfindungen herausgegeben | durch | Gregorium Josephum Werner.</p>
+              </titlePage>
+              <extent>3 parts</extent>
+              <dimensions/>
+              <handList>
+                <hand medium="black ink" type="main">unidentified</hand>
+              </handList>
+              <physMedium>
+                <p>hand-ruled paper, 14 staves (10 mm)</p>
+              </physMedium>
+            </physDesc>
+            <physLoc>
+              <repository>
+                <corpName role=""/>
+                <geogName role=""/>
+                <identifier auth="RISM" auth.uri="http://www.rism.info">A-El</identifier>
+              </repository>
+              <identifier>BLA 12.1.5.3.63</identifier>
+            </physLoc>
+            <notesStmt>
+              <annot type="source_description">
+                <p>vl 1 (32), vl 2 (32), b/cemb (30)</p>
+              </annot>
+              <annot type="links">
+                <ptr mimetype=""/>
+              </annot>
+            </notesStmt>
             <componentList/>
           </item>
         </itemList>
