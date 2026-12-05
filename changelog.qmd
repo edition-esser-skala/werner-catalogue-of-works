@@ -1,5 +1,32 @@
 # Changelog {.unnumbered}
 
+## 0.23.0 – 2026-12-05
+
+### Added
+
+- works: WerW L.S2/S3
+- incipits and metadata for WerW B.10/55, C.1, D.4.7–9, E.16–19, F.53–57, G.19, H.1.5, I.1.22, I.2.13, I.3.4, I.4.3/53, I.5.24, L.1/2, M.2, and N.6
+- sources:
+  - A-El: BLA 12.1.2.3.280 (WerW M.24)
+  - A-Wn: F100.Moder.94/1-2
+  - SK-BRj: HJ 72 (WerW G.3)
+- references: @Czernin2020d, @Deutsch1965, @EsserSkala2026, @Fuchs1843, @Futschek2020, @Gerber1792, @Gerber1814, and @Trees2020
+- a script for checking consistency between metadata in the catalogue and editions
+- `parse_mei.R`: check that MEI references start with '@'
+- overview table: links to full scores
+
+### Changed
+
+- Shelfmarks in A-El have been updated to the new nomenclature (e.g., 56812 → BLA 12.1.5.3.482).
+- WerW H.1.15 has been merged to 6. Consequently, WerW H.1.16 has been renumbered to 15.
+- WerW I.4.53 has been reclassified as spurious work S2. Thus, WerW I.4.54 has been renumbered to 53.
+- Incipits are now rendered with LilyPond v2.26.0 and EES Tools v2026.11.0.
+
+### Removed
+
+- WerW L.1/2: source in A-Eh, since it is identical to the source in A-El
+
+
 ## 0.22.0 – 2026-08-30
 
 ### Added
