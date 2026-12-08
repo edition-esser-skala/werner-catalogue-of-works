@@ -1,0 +1,36 @@
+---
+output: html_document
+format:
+  html:
+    html-table-processing: none
+---
+
+```{r packages-and-data}
+#| include: false
+library(tidyverse)
+library(gt)
+library(yaml)
+source("script/utils.R")
+
+tbl <- read_rds("data_generated/overview_table.rds")
+params <- read_yaml("data/config.yml")
+```
+
+Currently, the catalogue describes `{r} tbl$n_works` works, comprising
+
+- [`{r} tbl$n_ascertained` works]{.text-info} with *ascertained or likely* authorship
+- [`{r} tbl$n_lost` works]{.text-warning} that have been *lost* but whose existence is sufficiently supported by literature
+- [`{r} tbl$n_spurious` works]{.text-danger} with *uncertain or spurious* attribution
+
+
+# Overview of works {.unnumbered}
+
+```{r print-overview-table}
+#| echo: false
+#| output: asis
+
+gt(tbl$overview_table, groupname_col = "group_name", process_md = TRUE) %>%
+  cols_label(id = params$catalogue_prefix) %>%
+  fmt_markdown(columns = c("id", "Description", "Metadata", "Score")) %>%
+  gt_theme_catalogue()
+```
