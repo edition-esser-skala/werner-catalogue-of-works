@@ -586,6 +586,7 @@ format_instrument <- function(i) {
   name <- i[[1]]
   codedval <- attr(i, "codedval")
   check_instrument(name, codedval)
+  # jarl-ignore undesirable_operator: on purpose
   GLOBAL_instruments <<- c(GLOBAL_instruments, name)
 
   count <- attr(i, "count") %||% "1"
@@ -606,6 +607,7 @@ format_ensemble <- function(e) {
   head <- e$head[[1]]
   codedval <- attr(e, "codedval")
   check_instrument(head, codedval)
+  # jarl-ignore undesirable_operator: on purpose
   GLOBAL_instruments <<- c(GLOBAL_instruments, head)
 
   instruments <- map_chr(e[-1], format_instrument)
@@ -615,8 +617,8 @@ format_ensemble <- function(e) {
     str_flatten("|")
 
   if (length(instruments) == 1
-      & head == "soli"
-      & !str_detect(instruments[1], "^\\d"))
+      && head == "soli"
+      && !str_detect(instruments[1], "^\\d"))
     head <- "solo"
 
   tibble_row(
@@ -660,7 +662,7 @@ format_author <- function(c) {
     str_which("persName")
 
   # if there is only the main author, do not print it
-  if (length(person_indices) == 1 & c$persName[[1]] == params$main_author)
+  if (length(person_indices) == 1 && c$persName[[1]] == params$main_author)
     return("")
 
   map_chr(person_indices, \(i) c[[i]][[1]]) %>%
@@ -1088,6 +1090,7 @@ get_source_locations <- function(s, rism_id = NULL) {
         siglum <- item$physLoc$repository$corpName[[1]]
         validation_ignore <- TRUE
       } else {
+        # jarl-ignore undesirable_operator: on purpose
         GLOBAL_sigla <<- c(GLOBAL_sigla, siglum)
         validation_ignore <- FALSE
       }

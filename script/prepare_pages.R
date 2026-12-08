@@ -175,6 +175,7 @@ make_work_entry <- function(group, subgroup, number, sources, file, ...) {
       pmap_chr(
         sources,
         \(source, rism_id, ...) {
+          # jarl-ignore undesirable_operator: on purpose
           GLOBAL_sigla <<- c(GLOBAL_sigla, str_split_1(source, " ")[1])
           if_else(
             is.na(rism_id),
@@ -331,7 +332,7 @@ overview_table_count <-
     n = n(),
     l = sum(str_starts(number, "L")),
     s = sum(str_starts(number, "S")),
-    a = n - l -s,
+    a = n - l -s
   ) %>%
   mutate(
     work_count = str_glue(
