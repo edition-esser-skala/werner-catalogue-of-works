@@ -1,0 +1,70 @@
+meta:
+  name:
+    full: Gregor Joseph Werner. A thematic catalogue of his works (WerW)
+    short: WerW
+  link:
+    home: https://gregor-joseph-werner.at
+    github: https://github.com/werner-catalogue of works
+
+logo:
+  images:
+    full-light: images/logo.svg
+    full-dark: images/logo_white.svg
+  small:
+    light: full-light
+    dark: full-dark
+  medium:
+    light: full-light
+    dark: full-dark
+  large:
+    light: full-light
+    dark: full-dark
+
+color:
+  palette:
+    white: "#FFFFFF"
+    black: "#151515"
+    bg-dark: "#222222"
+    main-light: "#0088AA"
+    main-dark: "#00A7D1"
+  primary: main-light
+
+typography:
+  fonts:
+    - family: EB Garamond
+      source: file
+      files:
+        - path: fonts/EBGaramond-Regular.ttf
+        - path: fonts/EBGaramond-Italic.ttf
+          style: italic
+        - path: fonts/EBGaramond-Bold.ttf
+          weight: 700
+        - path: fonts/EBGaramond-BoldItalic.ttf
+          weight: 700
+          style: italic
+    - family: Ysabeau
+      source: bunny
+      weight: [400, 500, 600, 700]
+      style: [normal, italic]
+    - family: Fira Code
+      source: bunny
+      weight: [400, 700]
+  base:
+    family: EB Garamond
+    line-height: 1.3
+  headings:
+    family: Ysabeau
+  monospace:
+    family: Fira Code
+    size: .8rem
+  monospace-inline:
+    color: 
+      light: black
+      dark: white
+    background-color: 
+      light: white
+      dark: bg-dark
+  link:
+    color: 
+      light: main-light
+      dark: main-dark

@@ -1,5 +1,49 @@
+/*-- scss:defaults --*/
+
+$font-size-root: 1.2rem;
+
+
 /*-- scss:rules --*/
 
+// enable OpenType features
+body {
+  font-feature-settings: "liga" 1, "dlig" 1, "shsw" 1;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+}
+
+
+// general HTML elements
+h3 {
+  margin-top: 2rem;
+}
+
+h5 {
+  opacity: 1;
+  margin: 0;
+  font-weight: 700;
+  font-size: .9rem;
+  line-height: var(--bs-body-line-height);
+}
+
+p code:not(.sourceCode) {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+dt {
+  font-family: $headings-font-family;
+}
+
+.callout-header {
+  font-family: $headings-font-family;
+}
+
+.sidebar-title {
+  font-family: $headings-font-family;
+}
+
+// incipits
 img.incipit-main {
   max-width: 100%;
 }
@@ -9,42 +53,11 @@ img.incipit-full {
   max-width: 100%;
 }
 
-h3 {
-  margin-top: 2rem;
-}
 
-.title-page-contents {
-  margin-left: 2rem;
-}
-
+// work details
 .other-title {
   font-weight: 400;
   font-size: 1rem;
-}
-
-table.movement-details {
-  border: 0;
-  font-size: 1em;
-}
-
-table.movement-details td {
-  border: 0;
-  padding: 0;
-  vertical-align: top;
-}
-
-table.movement-details th {
-  padding: .5rem 0 .25rem 0;
-}
-
-table.section-details {
-  border: 0;
-  font-size: 1em;
-}
-
-table.section-details td {
-  border: 0;
-  padding: 4px;
 }
 
 table.incipits {
@@ -58,12 +71,37 @@ table.incipits td {
   vertical-align: middle;
 }
 
-h5 {
-  opacity: 1;
-  margin: 0;
-  font-weight: 700;
-  font-size: .9rem;
-  line-height: var(--bs-body-line-height);
+table.movement-details {
+  border: 0;
+  font-size: 1em;
+}
+
+table.movement-details th {
+  padding: .5rem 0 .25rem 0;
+}
+
+table.movement-details td {
+  border: 0;
+  padding: 0;
+  vertical-align: top;
+}
+
+table.section-details {
+  border: 0;
+  font-size: 1em;
+}
+
+table.section-details th {
+  padding: .5rem .5rem .5rem .25rem;
+}
+
+table.section-details td {
+  border: 0;
+  padding: .25rem;
+}
+
+.title-page-contents {
+  margin-left: 2rem;
 }
 
 section.level5 p {
