@@ -53,11 +53,7 @@ print_inventory <- function(ref, pattern, cols, return_tibble = FALSE) {
     gt() %>%
     fmt_markdown(columns = id) %>%
     cols_label(id = params$catalogue_prefix) %>% 
-    tab_options(
-      column_labels.font.weight = "bold",
-      table.align = "left",
-      table_body.hlines.style = "none"
-    )
+    gt_theme_catalogue()
 }
 ```
 
@@ -131,11 +127,7 @@ works_eisenstadt %>%
   cols_label(page = "p.", number = "no.", id = params$catalogue_prefix) %>% 
   fmt_markdown(columns = id) %>%
   sub_missing(columns = notes, missing_text = "") %>%
-  tab_options(
-    column_labels.font.weight = "bold",
-    row_group.background.color = "grey90",
-    table_body.hlines.style = "none"
-  )
+  gt_theme_catalogue()
 ```
 
 
@@ -186,11 +178,7 @@ works_esterhazy %>%
   cols_label(number = "no.", id = params$catalogue_prefix) %>%
   fmt_markdown(columns = id) %>%
   sub_missing(columns = id, missing_text = "") %>%
-  tab_options(
-    column_labels.font.weight = "bold",
-    row_group.background.color = "grey90",
-    table_body.hlines.style = "none"
-  )
+  gt_theme_catalogue()
 ```
 
 
@@ -293,11 +281,7 @@ works_werner %>%
   cols_label(page = "p.", number = "no.", id = params$catalogue_prefix) %>%
   fmt_markdown(columns = id) %>%
   sub_missing(columns = id, missing_text = "") %>%
-  tab_options(
-    column_labels.font.weight = "bold",
-    row_group.background.color = "grey90",
-    table_body.hlines.style = "none"
-  )
+  gt_theme_catalogue()
 ```
 
 
@@ -466,8 +450,5 @@ fonds_data %>%
     style = cell_text(color = "grey70"),
     locations = cells_body(rows = is.na(folder))
   ) %>%
-  tab_options(
-    column_labels.font.weight = "bold",
-    table_body.hlines.style = "none"
-  )
+  gt_theme_catalogue()
 ```

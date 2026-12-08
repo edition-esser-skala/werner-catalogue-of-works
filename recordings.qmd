@@ -65,12 +65,6 @@ read_csv("data/recordings.csv", col_types = "c") %>%
   gt(groupname_col = "recording", process_md = TRUE) %>%
   fmt_markdown(columns = id) %>%
   cols_label(id = params$catalogue_prefix, track_title = "title") %>%
-  tab_options(
-    column_labels.font.weight = "bold",
-    row_group.background.color = "grey90",
-    table.align = "left",
-    table_body.hlines.style = "none"
-  )
-
+  gt_theme_catalogue()
 ```
 

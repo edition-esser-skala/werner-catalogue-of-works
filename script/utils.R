@@ -92,3 +92,20 @@ use_template <- function(template, ...) {
   glue::glue_data(list(...), template, .null = "", .na = "") %>%
     as.character()
 }
+
+
+
+# GT theme ---------------------------------------------------------------
+
+gt_theme_catalogue <- function(data, ...) {
+  gt::tab_options(
+    data,
+    column_labels.font.weight = "bold",
+    row_group.background.color = "grey90",
+    table.align = "left",
+    table_body.hlines.style = "none",
+    table.font.names = "inherit",
+    table.font.size = "100%",
+    ...
+  )
+}

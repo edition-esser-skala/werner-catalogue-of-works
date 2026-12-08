@@ -24,6 +24,7 @@ The following table collects all known modern editions of Werner's works. These 
 #| echo: false
 #| output: asis
 #| warning: false
+#| message: false
 #| column: page
 
 catalogue_ids <-
@@ -44,7 +45,7 @@ catalogue_ids <-
   )
 
 prints <-
-  suppressWarnings(bib2df("editions.bib")) %>%
+  suppressMessages(suppressWarnings(bib2df("editions.bib"))) %>%
   select(
     key = BIBTEXKEY,
     title = TITLE,
@@ -73,8 +74,5 @@ prints %>%
   gt() %>%
   fmt_markdown(columns = id) %>%
   sub_missing(missing_text = "") %>%
-  tab_options(
-    column_labels.font.weight = "bold",
-    table_body.hlines.style = "none"
-  )
+  gt_theme_catalogue()
 ```

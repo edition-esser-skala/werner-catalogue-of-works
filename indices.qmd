@@ -77,11 +77,7 @@ scribes %>%
   gt(groupname_col = "scribe") %>%
   fmt_markdown(columns = id) %>%
   cols_label(id = params$catalogue_prefix) %>% 
-  tab_options(
-    column_labels.font.weight = "bold",
-    row_group.background.color = "grey90",
-    table_body.hlines.style = "none"
-  )
+  gt_theme_catalogue()
 ```
 
 
@@ -258,11 +254,7 @@ read_rds("data_generated/works.rds") %>%
   gt(groupname_col = "siglum") %>%
   cols_label(link = params$catalogue_prefix) %>% 
   fmt_markdown(columns = link) %>%
-  tab_options(
-    column_labels.font.weight = "bold",
-    row_group.background.color = "grey90",
-    table_body.hlines.style = "none"
-  )
+  gt_theme_catalogue()
 ```
 
 
@@ -280,10 +272,7 @@ print_compound_source <- function(file, spanner_cols = NULL) {
   gt() %>% 
   tab_spanner(label = "fol. in part", columns = {{spanner_cols}}) %>% 
   sub_missing(missing_text = "") %>%
-  tab_options(
-    column_labels.font.weight = "bold",
-    table_body.hlines.style = "none"
-  )
+  gt_theme_catalogue()
 }
 
 print_compound_source("data/compound_source_oblong.csv")
