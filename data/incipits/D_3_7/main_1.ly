@@ -4,22 +4,20 @@
 notes = \relative c' {
   \clef soprano
   \key b \major \time 4/2 \autoBeamOff \tempoMarkup "Molto tarde"
-    \set Staff.timeSignatureFraction = 2/2
-  d'\breve^\partSc
+    \set Staff.timeSignature = 2/2
+  d'\breve~^\partSc
   d1 cis
   d\breve
   es1. es2
   d d1 c2
-  b
 }
 
 text = \lyricmode {
   Ec --
-  _ _
+  _
   ce
   quo -- mo --
-  do mo -- ri --
-  tur
+  do mo -- "ri -"
 }
 
 \score {
