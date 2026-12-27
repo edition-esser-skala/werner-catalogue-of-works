@@ -59,6 +59,8 @@ PATTERN_RISM <- "RISM (\\d+)"
 WORK_TEMPLATE_DETAILED <- '
 ### [{group}{subgroup}.{number_formatted}]{{.header-section-number}}<br/>{title} {{.unnumbered #work-{group}{subgroup}.{number}}}
 
+{subtitles}
+
 {incipits}
 
 {sources_short}
@@ -194,7 +196,7 @@ IDENTIFIER_TEMPLATE_NOLINK <- '{catalogue} {id}'
 
 ## Subtitle ----
 
-SUBTITLE_TEMPLATE <- "[{title}]{{.other-title}}"
+SUBTITLE_TEMPLATE <- ":::{{.subtitle}}\n{subtitles}\n:::"
 
 
 ## EES edition link ----
@@ -452,23 +454,27 @@ format_ark <- function(meihead,
 # formats titles
 # returns a list with elements
 #  'main' (main title) and
-#  'all' (all formatted titles)
+#  'sub' (subtitles, possibly empty string)
 format_title <- function(d) {
   title_indices <-
     names(d) %>%
     str_which("title")
 
   main_title <- d[[title_indices[1]]][[1]]
-  other_titles <- map_chr(
-    title_indices[-1],
-    \(i) use_template(SUBTITLE_TEMPLATE, title = d[[i]][[1]])
-  )
+  subtitles <- 
+    map_chr(
+      title_indices[-1],
+      \(i) d[[i]][[1]]
+    ) %>%
+    str_flatten("<br/>")
+
+  if (subtitles != "") {
+    subtitles <- use_template(SUBTITLE_TEMPLATE, subtitles = subtitles)
+  }
 
   list(
     main = main_title,
-    all =
-      c(main_title, other_titles) %>%
-      str_flatten("<br/>")
+    sub = subtitles
   )
 }
 
@@ -1340,7 +1346,6 @@ validate_metadata <- function(group,
 
 
   # work title
-  title <- str_split_1(title, "<br/>")[1]
   check_equal_string(title, table_metadata$title)
 
   # references
@@ -1507,7 +1512,7 @@ get_work_details <- function(group,
     group = group,
     subgroup = subgroup,
     number = number,
-    title = title$all,
+    title = title$main,
     references = bibliography$entries_reference,
     inventories = bibliography$entries_inventory,
     editions = bibliography$entries_edition,
@@ -1523,7 +1528,8 @@ get_work_details <- function(group,
     subgroup = str_flatten(c(".", subgroup)),
     number = number,
     number_formatted = number_formatted,
-    title = title$all,
+    title = title$main,
+    subtitles = title$sub,
     incipits = incipits,
     sources_short = sources_short,
     identifiers = identifiers,
