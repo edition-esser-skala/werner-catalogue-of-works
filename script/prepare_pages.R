@@ -37,6 +37,7 @@ work_pages <-
 
 PAGE_TEMPLATE <- '---
 lightbox: true
+toc-depth: {toc_depth}
 ---
 
 # [{group}]{{.chapter-number}} {title} {{.unnumbered}}
@@ -234,6 +235,7 @@ make_work_entry <- function(group, subgroup, number, sources, file, ...) {
 
 make_group_page <- function(file, group, title, subgroups) {
   if (is.null(subgroups)) {
+    toc_depth <- 2
     page_contents <-
       works %>%
       filter(group == {{group}}) %>%
@@ -241,6 +243,7 @@ make_group_page <- function(file, group, title, subgroups) {
       pmap_chr(make_work_entry) %>%
       str_flatten("\n\n")
   } else {
+    toc_depth <- 3
     page_contents <-
       pmap_chr(
         subgroups,
@@ -265,6 +268,7 @@ make_group_page <- function(file, group, title, subgroups) {
 
   use_template(
     PAGE_TEMPLATE,
+    toc_depth = toc_depth,
     group = group,
     title = title,
     page_contents = page_contents
